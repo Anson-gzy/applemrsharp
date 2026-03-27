@@ -349,6 +349,14 @@ def save_ply(
 ) -> PlyData:
     """Save a predicted Gaussian3D to a ply file."""
 
+    LOGGER.info("Applying automatic 180-degree rotation (X-axis) fix to bring model to front and right-side up.")
+    transform_fix = torch.tensor([
+        [ 1.0,  0.0,  0.0, 0.0],
+        [ 0.0, -1.0,  0.0, 0.0],
+        [ 0.0,  0.0, -1.0, 0.0]
+    ], device=gaussians.mean_vectors.device)
+    gaussians = apply_transform(gaussians, transform_fix)
+
     def _inverse_sigmoid(tensor: torch.Tensor) -> torch.Tensor:
         return torch.log(tensor / (1.0 - tensor))
 

@@ -162,5 +162,11 @@ cython_debug/
 #.idea/
 
 .DS_STORE
+.DS_Store
 *.pt
 .aider*
+
+# Local app bundles and generated assets
+*.app/
+input/
+output/
